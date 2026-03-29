@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedicVoice Advanced</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <main class="app-shell">
+    <section id="loginView" class="card card-lg active-view">
+      <div class="badge">Smart Medicine Companion</div>
+      <h1>MedicVoice</h1>
+      <p class="subtitle">Premium mobile-ready medicine reminder with voice assistant, scanner preview, and smooth animations.</p>
+
+      <form id="loginForm" class="stack-md">
+        <div class="field">
+          <label>Email</label>
+          <input id="email" type="email" placeholder="Enter your email" required />
+        </div>
+        <div class="field">
+          <label>Main Password</label>
+          <input id="password" type="password" placeholder="Enter main password" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Login</button>
+      </form>
+
+      <div class="hint-box">
+        <span>Default main password:</span>
+        <strong>medicvoice123</strong>
+      </div>
+      <p id="loginMsg" class="message"></p>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <header class="hero card">
+        <div>
+          <div class="badge">Voice Enabled Dashboard</div>
+          <h2>Good day, <span id="userEmailText">User</span></h2>
+          <p class="subtitle">Manage medicines, guide contact, voice commands, reminders, and mobile camera preview in one place.</p>
+        </div>
+        <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+      </header>
+
+      <section class="grid two-col">
+        <article class="card">
+          <h3>Guide Setup</h3>
+          <div class="field">
+            <label>Guide Phone Number</label>
+            <input id="guidePhone" type="tel" placeholder="Enter guide number" />
+          </div>
+          <button id="saveGuideBtn" class="btn btn-primary">Save Guide</button>
+          <p id="guideMsg" class="message"></p>
+        </article>
+
+        <article class="card">
+          <h3>Quick Add Medicine</h3>
+          <div class="field">
+            <label>Medicine Name</label>
+            <input id="medName" type="text" placeholder="Example: Dolo 650" />
+          </div>
+          <div class="field">
+            <label>Time</label>
+            <input id="medTime" type="time" />
+          </div>
+          <button id="addMedicineBtn" class="btn btn-primary">Add Medicine</button>
+          <p id="medicineMsg" class="message"></p>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h3>Voice Assistant</h3>
+          <div class="controls-row">
+            <button id="voiceBtn" class="btn btn-primary">Start Voice</button>
+            <button id="scanBtn" class="btn btn-secondary">Open Camera</button>
+          </div>
+        </div>
+        <p class="small-text">Try commands: “hello”, “add dolo at 08:30”, “show medicines”, “i took dolo”, “save guide 9876543210”, “what time is it”, “open scanner”, “stop listening”.</p>
+        <p id="voiceStatus" class="message">Voice assistant is idle.</p>
+        <video id="scannerVideo" playsinline autoplay muted></video>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h3>Today's Medicines</h3>
+          <div class="live-clock" id="liveClock">--:--</div>
+        </div>
+        <div id="medicineList" class="medicine-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

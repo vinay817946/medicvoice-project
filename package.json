@@ -1,0 +1,12 @@
+{
+  "name": "medicvoice-single-folder",
+  "version": "1.0.0",
+  "description": "Single-folder MedicVoice app with Node.js backend and animated mobile-friendly frontend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
